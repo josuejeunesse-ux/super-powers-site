@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Josue Jeunesse — Builder, Thinker, Operator</title>
+<meta name="description" content="Personal site of Josue Jeunesse." />
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #141414;
+    --muted: #6b6b6b;
+    --line: #e5e3dc;
+    --accent: #ff5a1f;
+    --card: #ffffff;
+    --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e0e0f;
+    --fg: #f2f2ef;
+    --muted: #9a9a96;
+    --line: #25252a;
+    --accent: #ff7a46;
+    --card: #16161a;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: saturate(180%) blur(10px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0;
+  }
+  .brand {
+    font-weight: 700; letter-spacing: -0.01em; font-size: 15px;
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: color 0.15s ease;
+  }
+  nav a:hover { color: var(--fg); }
+
+  .theme-toggle {
+    appearance: none; border: 1px solid var(--line); background: var(--card);
+    width: 36px; height: 36px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--fg); transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .theme-toggle:hover { border-color: var(--fg); }
+  .theme-toggle:active { transform: scale(0.95); }
+
+  /* Hero */
+  .hero { padding: 96px 0 64px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 20px;
+  }
+  .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22c55e; position: relative;
+  }
+  .pulse::after {
+    content: ""; position: absolute; inset: -4px; border-radius: 50%;
+    background: #22c55e; opacity: 0.4; animation: pulse 1.6s ease-out infinite;
+  }
+  @keyframes pulse { to { transform: scale(2.5); opacity: 0; } }
+
+  h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.05; letter-spacing: -0.03em;
+    margin: 0 0 20px;
+    font-weight: 700;
+  }
+  h1 .accent { color: var(--accent); }
+
+  .lede {
+    font-size: clamp(17px, 2vw, 19px);
+    color: var(--muted);
+    max-width: 640px; margin: 0 0 36px;
+  }
+
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    border: 1px solid var(--fg); color: var(--bg); background: var(--fg);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+  .btn.ghost {
+    background: transparent; color: var(--fg); border-color: var(--line);
+  }
+  .btn.ghost:hover { border-color: var(--fg); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 28px; gap: 16px; flex-wrap: wrap;
+  }
+  h2 {
+    font-size: 22px; letter-spacing: -0.01em; margin: 0; font-weight: 600;
+  }
+  .section-label { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* Cards grid */
+  .grid {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--fg) 30%, var(--line));
+    box-shadow: var(--shadow);
+  }
+  .card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .tag {
+    display: inline-block; font-size: 11px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  /* Writing list */
+  .posts { list-style: none; padding: 0; margin: 0; }
+  .posts li {
+    display: flex; justify-content: space-between; gap: 20px;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .posts li:last-child { border-bottom: none; }
+  .posts a {
+    color: inherit; text-decoration: none; font-weight: 500;
+    border-bottom: 1px solid transparent; transition: border-color 0.15s;
+  }
+  .posts a:hover { border-color: var(--fg); }
+  .posts time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Contact */
+  .contact {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .contact a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--card);
+    color: var(--fg); text-decoration: none; font-size: 14px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .contact a:hover { border-color: var(--fg); transform: translateY(-1px); }
+  .contact svg { flex-shrink: 0; }
+
+  footer {
+    padding: 40px 0 60px;
+    color: var(--muted); font-size: 13px;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 560px) {
+    nav ul { gap: 14px; }
+    .hero { padding: 64px 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-dot"></span>
+      Josue Jeunesse
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+      <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="border-top: none;">
+    <div class="wrap">
+      <div class="eyebrow reveal"><span class="pulse"></span> Available for new projects</div>
+      <h1 class="reveal">
+        Hi, I'm Josue.<br/>
+        I build <span class="accent">useful things</span> on the internet.
+      </h1>
+      <p class="lede reveal">
+        Part builder, part operator. I design and ship products that make work feel a little less like work — from quick utilities to full-scale systems.
+      </p>
+      <div class="cta-row reveal">
+        <a class="btn" href="#contact">Get in touch →</a>
+        <a class="btn ghost" href="#work">See recent work</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <span class="section-label">2024 — now</span>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <span class="tag">Product</span>
+          <h3>Autopilot Workflows</h3>
+          <p>An orchestration layer that turns plain-English goals into multi-step, tool-using workflows across a team's existing stack.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Side project</span>
+          <h3>Tiny Meter</h3>
+          <p>A lightweight time and energy tracker. Zero friction in, honest weekly recaps out. Built in a weekend, used every day.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Essay</span>
+          <h3>Field Notes on Shipping</h3>
+          <p>A running collection of lessons from shipping software with small teams — scope, speed, and the art of knowing when to stop.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Experiment</span>
+          <h3>Quiet Inbox</h3>
+          <p>A Gmail companion that clusters low-signal threads and summarizes the day in one paragraph, so mornings don't start in the inbox.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Writing</h2>
+        <span class="section-label">Occasional</span>
+      </div>
+      <ul class="posts">
+        <li class="reveal">
+          <a href="#">Small tools, big leverage</a>
+          <time datetime="2026-03-18">Mar 18, 2026</time>
+        </li>
+        <li class="reveal">
+          <a href="#">The case for boring infrastructure</a>
+          <time datetime="2026-01-05">Jan 5, 2026</time>
+        </li>
+        <li class="reveal">
+          <a href="#">Notes from a year of operating solo</a>
+          <time datetime="2025-11-22">Nov 22, 2025</time>
+        </li>
+        <li class="reveal">
+          <a href="#">Why I keep a commonplace book</a>
+          <time datetime="2025-08-14">Aug 14, 2025</time>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Get in touch</h2>
+        <span class="section-label">Usually quick to reply</span>
+      </div>
+      <div class="contact">
+        <a id="emailLink" href="#">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span id="emailText">Email</span>
+        </a>
+        <!-- TODO: Add your X/Twitter URL below -->
+        <a href="javascript:void(0)" data-social="x" rel="noopener" title="Coming soon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4.01c-1 .49-1.98.689-3 .99-1.121-1.265-2.783-1.335-4.38-.737S11.977 6.323 12 8v1c-3.245.083-6.135-1.395-8-4 0 0-4.182 7.433 4 11-1.872 1.247-3.739 2.088-6 2 3.308 1.803 6.913 2.423 10.034 1.517 3.58-1.04 6.522-3.723 7.651-7.742a13.84 13.84 0 0 0 .497-3.753C20.18 7.773 21.692 5.25 22 4.009z"/></svg>
+          @josue on X
+        </a>
+        <!-- TODO: Add your LinkedIn URL below -->
+        <a href="javascript:void(0)" data-social="linkedin" rel="noopener" title="Coming soon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <!-- TODO: Add your GitHub URL below -->
+        <a href="javascript:void(0)" data-social="github" rel="noopener" title="Coming soon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© <span id="year"></span> Josue Jeunesse</span>
+  <span>Made with care ·  handwritten HTML</span>
+</footer>
+
+<script>
+  // Theme toggle
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const sun = document.getElementById('iconSun');
+  const moon = document.getElementById('iconMoon');
+
+  const savedTheme = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = savedTheme || (prefersDark ? 'dark' : 'light');
+  applyTheme(initial);
+
+  toggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+  });
+
+  function applyTheme(mode) {
+    root.setAttribute('data-theme', mode);
+    sun.style.display = mode === 'dark' ? 'none' : 'block';
+    moon.style.display = mode === 'dark' ? 'block' : 'none';
+  }
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal-on-scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Email obfuscation - decode and set email
+  const emailUser = 'josuejeunesse';
+  const emailDomain = 'gmail.com';
+  const emailLink = document.getElementById('emailLink');
+  const emailText = document.getElementById('emailText');
+  if (emailLink && emailText) {
+    const email = emailUser + '@' + emailDomain;
+    emailLink.href = 'mailto:' + email;
+    emailText.textContent = email;
+  }
+</script>
+
+</body>
+</html>
